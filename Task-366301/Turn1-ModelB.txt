@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.10)
+project(example)
+
+# Define CMake variables for branch paths
+set(BRANCH_MAIN_SRC ${CMAKE_CURRENT_SOURCE_DIR}/branches/main/src)
+set(BRANCH_FEATURE_X_SRC ${CMAKE_CURRENT_SOURCE_DIR}/branches/feature_x/src)
+
+# Include the appropriate CMake configuration file based on the current branch
+if (BRANCH_NAME EQUAL "main")
+    include(${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt.main)
+elseif (BRANCH_NAME EQUAL "feature_x")
+    include(${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt.feature_x)
+else()
+    message(FATAL_ERROR "Unsupported branch name: ${BRANCH_NAME}")
+endif()

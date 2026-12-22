@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.10)
+
+# Include the toolchain file if specified
+if(DEFINED CMAKE_TOOLCHAIN_FILE)
+    include(${CMAKE_TOOLCHAIN_FILE})
+endif()
+
+project(MyCppProject LANGUAGES CXX)
+
+# Set the C++ standard
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Add your targets here...
+add_executable(my_executable main.cpp)
+
+target_compile_options(my_executable PRIVATE -std=c++11)
+
+add_library(my_library source1.cpp source2.cpp)
+
+target_compile_options(my_library PRIVATE -std=c++11)
